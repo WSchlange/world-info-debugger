@@ -1,0 +1,345 @@
+/* World Info Debugger - Extension Styles */
+
+/* ========================================
+   DEBUGGER BUTTON (in World Info header)
+   ======================================== */
+
+.wi-debugger-btn {
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s, color 0.2s;
+}
+
+.wi-debugger-btn:hover {
+    opacity: 1;
+    color: var(--accent-color, #4a9eff);
+}
+
+/* ========================================
+   SIDE PANEL
+   ======================================== */
+
+.wi-debugger-panel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 380px;
+    height: 100vh;
+    background: var(--SmartThemeBlurTintColor, #1a1a1a);
+    border-right: 2px solid var(--SmartThemeBorderColor, #444);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.wi-debugger-panel.open {
+    transform: translateX(0);
+}
+
+/* Header */
+.wi-debugger-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background: var(--SmartThemeBlurTintColor, #2a2a2a);
+    border-bottom: 1px solid var(--SmartThemeBorderColor, #444);
+}
+
+.wi-debugger-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--SmartThemeBodyColor, #fff);
+}
+
+.wi-debugger-close {
+    background: none;
+    border: none;
+    color: var(--SmartThemeBodyColor, #888);
+    cursor: pointer;
+    padding: 5px;
+    font-size: 16px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.wi-debugger-close:hover {
+    opacity: 1;
+}
+
+/* Lorebook Name Display */
+.wi-debugger-lorebook-name {
+    padding: 8px 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--SmartThemeBorderColor, #444);
+    font-size: 12px;
+}
+
+.wi-debugger-lorebook-name .label {
+    color: var(--SmartThemeBodyColor, #888);
+    margin-right: 5px;
+}
+
+.wi-debugger-lorebook-name .name {
+    color: var(--SmartThemeEmColor, #9ec84a);
+    font-weight: 600;
+}
+
+/* Body */
+.wi-debugger-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Input Section */
+.wi-debugger-input-section label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: var(--SmartThemeBodyColor, #ccc);
+    font-weight: 600;
+}
+
+#wi-debugger-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--SmartThemeBorderColor, #444);
+    border-radius: 4px;
+    background: var(--SmartThemeBlurTintColor, #2a2a2a);
+    color: var(--SmartThemeBodyColor, #ddd);
+    font-size: 13px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 100px;
+}
+
+#wi-debugger-input:focus {
+    outline: none;
+    border-color: var(--SmartThemeQuoteColor, #4a9eff);
+}
+
+/* Utility Buttons */
+.wi-debugger-utilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.wi-debugger-utilities button {
+    flex: 1;
+    min-width: calc(50% - 5px);
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+/* Mode Section */
+.wi-debugger-mode-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wi-debugger-mode-section .checkbox_label {
+    font-size: 12px;
+}
+
+#wi-debugger-test {
+    flex: 1;
+}
+
+/* Warning */
+.wi-debugger-warning {
+    padding: 10px;
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid var(--warning-color, #ffc107);
+    border-radius: 4px;
+    color: var(--warning-color, #ffc107);
+    font-size: 11px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.wi-debugger-warning .fa-triangle-exclamation {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Preview Section */
+.wi-debugger-preview-section label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: var(--SmartThemeBodyColor, #ccc);
+    font-weight: 600;
+}
+
+.wi-debugger-preview {
+    padding: 10px;
+    border: 1px solid var(--SmartThemeBorderColor, #444);
+    border-radius: 4px;
+    background: var(--SmartThemeBlurTintColor, #2a2a2a);
+    color: var(--SmartThemeBodyColor, #ddd);
+    font-size: 12px;
+    line-height: 1.5;
+    max-height: 200px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.wi-debugger-preview .placeholder {
+    color: var(--SmartThemeBodyColor, #666);
+    font-style: italic;
+}
+
+/* Highlighted text in preview */
+.wi-highlight {
+    background-color: rgba(158, 200, 74, 0.3);
+    border-radius: 2px;
+    padding: 1px 2px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.wi-highlight:hover {
+    background-color: rgba(158, 200, 74, 0.5);
+}
+
+/* Results Section */
+.wi-debugger-results-section label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: var(--SmartThemeBodyColor, #ccc);
+    font-weight: 600;
+}
+
+.wi-debugger-results-section #wi-debugger-count {
+    color: var(--SmartThemeEmColor, #9ec84a);
+}
+
+.wi-debugger-results {
+    border: 1px solid var(--SmartThemeBorderColor, #444);
+    border-radius: 4px;
+    background: var(--SmartThemeBlurTintColor, #2a2a2a);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.wi-debugger-results .placeholder {
+    padding: 15px;
+    color: var(--SmartThemeBodyColor, #666);
+    font-style: italic;
+    text-align: center;
+    font-size: 12px;
+}
+
+.wi-debugger-result-item {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, #333);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.wi-debugger-result-item:last-child {
+    border-bottom: none;
+}
+
+.wi-debugger-result-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.wi-debugger-result-item .name {
+    display: block;
+    font-size: 12px;
+    color: var(--SmartThemeBodyColor, #ddd);
+    font-weight: 600;
+}
+
+.wi-debugger-result-item .keys {
+    display: block;
+    font-size: 10px;
+    color: var(--SmartThemeBodyColor, #888);
+    margin-top: 2px;
+}
+
+/* ========================================
+   TOOLTIP
+   ======================================== */
+
+.wi-debugger-tooltip {
+    position: fixed;
+    background: var(--SmartThemeBlurTintColor, #1a1a1a);
+    border: 1px solid var(--SmartThemeBorderColor, #444);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 11px;
+    color: var(--SmartThemeBodyColor, #ddd);
+    max-width: 250px;
+    z-index: 10001;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+/* ========================================
+   WORLD INFO ENTRY HIGHLIGHTS
+   ======================================== */
+
+/* Activated entries (green) */
+.world_entry.wi-debugger-activated {
+    background-color: rgba(46, 160, 67, 0.15) !important;
+    border-left: 3px solid var(--success-color, #3fb950) !important;
+}
+
+/* Accented entries (on hover in preview) */
+.world_entry.wi-debugger-accented {
+    background-color: rgba(158, 200, 74, 0.25) !important;
+    border-left: 3px solid var(--SmartThemeEmColor, #9ec84a) !important;
+}
+
+/* Flash animation for clicked entries */
+.world_entry.wi-debugger-flash {
+    animation: wi-debugger-flash-anim 1s ease;
+}
+
+@keyframes wi-debugger-flash-anim {
+    0%, 100% {
+        background-color: transparent;
+    }
+    50% {
+        background-color: rgba(74, 158, 255, 0.3);
+    }
+}
+
+/* ========================================
+   SCROLLBAR STYLING
+   ======================================== */
+
+.wi-debugger-panel ::-webkit-scrollbar {
+    width: 6px;
+}
+
+.wi-debugger-panel ::-webkit-scrollbar-track {
+    background: var(--SmartThemeBlurTintColor, #1a1a1a);
+}
+
+.wi-debugger-panel ::-webkit-scrollbar-thumb {
+    background: var(--SmartThemeBorderColor, #444);
+    border-radius: 3px;
+}
+
+.wi-debugger-panel ::-webkit-scrollbar-thumb:hover {
+    background: var(--SmartThemeBodyColor, #666);
+}

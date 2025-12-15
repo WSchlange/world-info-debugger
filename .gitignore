@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+dist/
+build/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
